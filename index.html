@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinanceTracker - Mock UI</title>
+<style>
+/* Basic styling for the FinanceTracker mock interface */
+body { font-family: Arial, sans-serif; background: #f3f5f7; color: #243447; margin: 0; }
+header { background: #243b53; color: white; padding: 18px 30px; }
+h1 { margin: 0; font-size: 26px; }
+header p { margin: 6px 0 0; }
+main { max-width: 960px; margin: 20px auto; padding: 0 18px; }
+section { background: white; border: 1px solid #d5dde5; border-radius: 6px; padding: 18px; margin-bottom: 16px; }
+h2 { font-size: 19px; margin: 0 0 14px; }
+.summary { display: flex; flex-wrap: wrap; gap: 24px; }
+.summary div { flex: 1; min-width: 130px; }
+.summary strong { display: block; font-size: 23px; margin-top: 6px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+label { display: block; font-size: 14px; font-weight: bold; }
+input, select { box-sizing: border-box; width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #aebbc8; border-radius: 4px; font: inherit; background: white; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+button { background: #315d86; color: white; border: 0; padding: 10px 18px; border-radius: 4px; font-size: 14px; }
+.delete { background: #a33e3e; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #d5dde5; }
+th { background: #eaf0f5; }
+.note { font-size: 13px; color: #526475; }
+@media(max-width: 650px) { .fields { grid-template-columns: 1fr; } .results { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<header><h1>FinanceTracker</h1><p>Investment Management | CMIT-300 Final Project</p></header>
+<main>
+<!-- Portfolio values from the MongoDB aggregation results -->
+<section><h2>Portfolio Summary</h2><div class="summary"><div>Market Value<strong>$27,100</strong></div><div>Total Gain<strong>$3,700</strong></div><div>Return<strong>15.81%</strong></div><div>Holdings<strong>5</strong></div></div></section>
+<!-- Form fields correspond to the investments collection -->
+<section><h2>Manage Investments</h2><form><div class="fields">
+<label>Account ID<select><option>ACC001</option><option>ACC002</option><option>ACC003</option></select></label>
+<label>Ticker<input value="AAPL" required></label>
+<label>Company<input value="Apple Inc." required></label>
+<label>Sector<input value="Technology" required></label>
+<label>Shares<input type="number" value="25" min="0.01" step="any" required></label>
+<label>Purchase Price ($)<input type="number" value="180" min="0.01" step="any" required></label>
+<label>Current Price ($)<input type="number" value="200" min="0" step="any" required></label>
+</div>
+<!-- Buttons represent CRUD operations; no database connection is implemented. -->
+<div class="actions"><button type="button">Add Investment</button><button type="button">Update</button><button type="button">Search</button><button type="button" class="delete">Delete</button></div>
+</form><p class="note">Search would retrieve records by account ID. Update and Delete would identify a record by account ID and ticker.</p></section>
+<!-- Static example of query results for ACC001 -->
+<section class="results"><h2>Query Results - ACC001</h2><table><thead><tr><th>Ticker</th><th>Company</th><th>Shares</th><th>Current Price</th><th>Market Value</th></tr></thead><tbody><tr><td>AAPL</td><td>Apple Inc.</td><td>25</td><td>$200</td><td>$5,000</td></tr><tr><td>NVDA</td><td>NVIDIA Corporation</td><td>50</td><td>$120</td><td>$6,000</td></tr></tbody></table></section>
+<p class="note">Static HTML/CSS mockup using sample MongoDB data. Fields are editable; buttons and query results are illustrative only.</p>
+</main>
+</body>
+</html>
